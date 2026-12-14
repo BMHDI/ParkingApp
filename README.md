@@ -1,16 +1,68 @@
-Step 1 
+# Parking Pirates
 
-cd client 
+Find parking in Calgary: search a location, compare lots and street zones, and navigate there.
+
+## Why
+
+Parking in Calgary costs different amounts from lot to lot and street to street. Parking Pirates puts the options on one map so drivers can compare before they arrive.
+
+## Features
+
+- Interactive Leaflet map and list view
+- Filter by distance and price, including free parking
+- Turn-by-turn route display
+- Account registration and login (JWT)
+- Contact form with rate limiting
+- Scripts that load Calgary parking data into MongoDB
+
+## How it works
+
+1. Loader scripts collect lot and street-zone data and merge it into one MongoDB collection.
+2. The Express API filters by distance from the search point or free parking, and can sort by price.
+3. The React client shows results on a Leaflet map and list, and draws a route to the chosen spot.
+
+<!-- ## Screenshots
+Add images to docs/screenshots/ and remove this comment.
+![Main screen](docs/screenshots/main.png)
+-->
+
+## Tech stack
+
+React · Vite · Leaflet · Express · MongoDB
+
+## Project structure
+
+```text
+client/              React app
+server/server.js     API
+server/dataLoader/   parking data scripts
+```
+
+## Getting started
+
+```bash
+git clone https://github.com/BMHDI/ParkingApp.git
+cd ParkingApp
+cd server && npm install
+# create server/.env, then load the data (run from the repo root)
+cd .. && bash LoadDB.sh
+cd server && node server.js      # port 5000
+```
+
+In a second terminal:
+
+```bash
+cd ParkingApp/client
 npm install
+npm run dev
+```
 
-step 2 
+### Environment variables
 
-cd ../
-cd Server npm install
-
-step 3 
-
-cd parking-pirates-Backend/dataLoader
-node homePageUrls.js
-
-then wait for the data to be posted to your local data base ... it takes arround 3mn max
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI, MONGO_URI (server)` | MongoDB connection string |
+| `JWT_SECRET (server)` | Signs login tokens |
+| `GMAIL_USER, GMAIL_PASS (server)` | Contact form |
+| `PORT (server)` | Optional, default 5000 |
+| `VITE_API_URL (client)` | API address |
