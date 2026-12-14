@@ -1,3 +1,7 @@
+import filterImg from "../assets/filter.png";
+import navigateImg from "../assets/navigate.png";
+import ppLogoHeroImg from "../assets/pp-logo-hero.svg";
+import searchImg from "../assets/search.png";
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
@@ -16,7 +20,7 @@ const Home = () => {
         <div className="hero-section">
           <img
             className="hero-image"
-            src="../src/assets/pp-logo-hero.svg"
+            src={ppLogoHeroImg}
             alt="logo"
           />
           <h2 className="subtitle">Find Calgary Parking Effortlessly</h2>
@@ -32,7 +36,7 @@ const Home = () => {
         <div className="features-grid">
           <div className="feature-card">
             <img
-              src="/src/assets/search.png"
+              src={searchImg}
               alt="Smart Location Search"
               className="icon-image"
             />
@@ -45,7 +49,7 @@ const Home = () => {
 
           <div className="feature-card">
             <img
-              src="/src/assets/navigate.png"
+              src={navigateImg}
               alt="Smart Location Search"
               className="icon-image"
             />
@@ -55,7 +59,7 @@ const Home = () => {
 
           <div className="feature-card">
             <img
-              src="/src/assets/filter.png"
+              src={filterImg}
               alt="Smart Location Search"
               className="icon-image"
             />

@@ -1,3 +1,4 @@
+import ppLogoReversedImg from "../../assets/pp-logo-reversed.svg";
 import * as React from "react";
 import { styled, useTheme } from "@mui/material/styles";
 import Box from "@mui/material/Box";
@@ -113,7 +114,7 @@ const Navbar = ({ setSelectedCoordinates, userCoords }) => {
           <Typography variant="h5" noWrap sx={{ flexGrow: 1 }}>
             <Link to="/">
               <img
-                src="src/assets/pp-logo-reversed.svg"
+                src={ppLogoReversedImg}
                 sx={{ flexGrow: 1 }}
                 style={{
                   height: "35px",
