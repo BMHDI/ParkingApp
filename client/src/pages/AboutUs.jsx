@@ -1,3 +1,5 @@
+import ppMapScreenshot1Img from "../assets/pp-map-screenshot1.png";
+import teampictureImg from "../assets/TeamPicture.jpeg";
 import React from 'react';
 import {
   Container,
@@ -49,7 +51,7 @@ const AboutUs = () => {
                     }}
                   >
                     <img
-                      src="./src/assets/TeamPicture.jpeg"
+                      src={teampictureImg}
                       alt="Parking Pirates Team"
                       style={{
                         width: '100%',
@@ -126,7 +128,7 @@ const AboutUs = () => {
               }}
             >
               <img
-                src="./src/assets/pp-map-screenshot1.png"
+                src={ppMapScreenshot1Img}
                 alt="Project"
                 style={{
                   width: '100%',

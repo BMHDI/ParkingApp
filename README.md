@@ -11,7 +11,6 @@ Parking in Calgary costs different amounts from lot to lot and street to street.
 - Interactive Leaflet map and list view
 - Filter by distance and price, including free parking
 - Turn-by-turn route display
-- Account registration and login (JWT)
 - Contact form with rate limiting
 - Scripts that load Calgary parking data into MongoDB
 
@@ -61,8 +60,13 @@ npm run dev
 
 | Variable | Purpose |
 | --- | --- |
-| `MONGODB_URI, MONGO_URI (server)` | MongoDB connection string |
-| `JWT_SECRET (server)` | Signs login tokens |
+| `MONGO_URI (server)` | MongoDB connection string |
 | `GMAIL_USER, GMAIL_PASS (server)` | Contact form |
 | `PORT (server)` | Optional, default 5000 |
-| `VITE_API_URL (client)` | API address |
+| `VITE_API_URL` | Optional. API address for the dev proxy, set in the shell. Default `http://localhost:5000` |
+
+## Current limitations
+
+- The `/api` proxy works in development only. A deployed site needs the server hosted separately and `/api/*` redirected to it.
+- The filter bar calls `/api/parking/search`, which the server does not provide yet.
+- Accounts are not implemented on the server.

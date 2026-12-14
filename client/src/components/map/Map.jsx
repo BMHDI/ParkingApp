@@ -1,3 +1,6 @@
+import ppIconPrimaryImg from "../../assets/pp-icon-primary.svg";
+import ppPinBlackImg from "../../assets/pp-pin-black.svg";
+import ppPinPrimaryImg from "../../assets/pp-pin-primary.svg";
 import React, { useEffect, useRef, useContext, useState } from "react";
 import L from "leaflet";
 // import "leaflet-bounce-marker";
@@ -56,7 +59,7 @@ if (navigator.geolocation) {
       let userMarker = L.marker(coords, {
         draggable: true, // Make the marker draggable
         icon: L.icon({
-          iconUrl: "src/assets/pp-icon-primary.svg",
+          iconUrl: ppIconPrimaryImg,
           iconSize: [40, 40],
           popupAnchor: [0, -20],
           shadowAnchor: [10, 12],
@@ -85,7 +88,7 @@ if (navigator.geolocation) {
         userMarker = L.marker([newCoords.lat, newCoords.lng], {
           draggable: true,
           icon: L.icon({
-            iconUrl: "src/assets/pp-icon-primary.svg",
+            iconUrl: ppIconPrimaryImg,
             iconSize: [40, 40],
             popupAnchor: [0, -20],
             shadowAnchor: [10, 12],
@@ -172,7 +175,7 @@ if (navigator.geolocation) {
                 ],
                 {
                   icon: L.icon({
-                    iconUrl: "src/assets/pp-pin-primary.svg",
+                    iconUrl: ppPinPrimaryImg,
                     iconSize: [40, 40],
                     iconAnchor: [16, 32],
                     shadowAnchor: [10, 24],
@@ -206,7 +209,7 @@ if (navigator.geolocation) {
 
                 L.marker([lat, lng], {
                   icon: L.icon({
-                    iconUrl: "src/assets/pp-pin-primary.svg",
+                    iconUrl: ppPinPrimaryImg,
                     iconSize: [40, 40],
                     iconAnchor: [16, 32],
                     shadowAnchor: [10, 24],
@@ -274,8 +277,8 @@ useEffect(() => {
           icon: L.icon({
             iconUrl:
               i === 0
-                ? "src/assets/pp-pin-black.svg"
-                : "src/assets/pp-pin-primary.svg",
+                ? ppPinBlackImg
+                : ppPinPrimaryImg,
             iconSize: [40, 40],
             iconAnchor: [20, 40],
             shadowAnchor: [10, 24],
@@ -363,7 +366,7 @@ useEffect(() => {
         [selectedCoordinates.lat, selectedCoordinates.lng],
         {
           icon: L.icon({
-            iconUrl: "src/assets/pp-pin-primary.svg",
+            iconUrl: ppPinPrimaryImg,
             iconSize: [40, 40],
             iconAnchor: [20, 40],
             shadowAnchor: [10, 24],
