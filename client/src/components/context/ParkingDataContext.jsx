@@ -1,5 +1,7 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import { PriceDistanceContext } from './PriceDistanceContext';
+import { apiUrl } from '../../api';
+
 
 const ParkingDataContext = createContext(null);
 
@@ -14,7 +16,7 @@ const ParkingDataProvider = ({ children }) => {
       setIsLoading(true);
       setError(null);
       try {
-        let url = '/api/parkingrates';
+let url = apiUrl('/api/parkingrates');
         const params = new URLSearchParams();
 
         if (selectedCoordinates) {
