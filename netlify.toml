@@ -1,0 +1,14 @@
+# The website is the React app in client/. The API in server/ is hosted separately.
+[build]
+  base = "client"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Let React Router handle page refreshes and direct links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
